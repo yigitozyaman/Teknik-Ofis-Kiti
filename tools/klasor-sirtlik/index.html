@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klasör Sırtlığı Yazıcı</title>
+  <link rel="stylesheet" href="../../core/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style id="printOrientationStyle">@media print { @page { size: A4 landscape; margin: 0; } }</style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn btn-sm">← Ana Sayfa</a>
+      <h1>🗂️ Klasör Sırtlığı Yazıcı</h1>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span id="statusMsg" class="status-msg"></span>
+      <button type="button" id="printBtn" class="btn btn-sm">🖨️ A4 Yazdır</button>
+      <button type="button" id="pdfBtn" class="btn btn-primary btn-sm">📄 A4 PDF İndir</button>
+    </div>
+  </header>
+
+  <main class="sirtlik-shell">
+    <!-- ÜST ŞERİT: Sırtlık Ayarları + Sayfa Ayarları + A4 Sırtlık Seçici -->
+    <section class="card global-bar no-print">
+      <div class="global-bar-row">
+        <div class="bar-group">
+          <label for="presetSelect">Klasör Tipi</label>
+          <select id="presetSelect">
+            <option value="wide" selected>Geniş (55×190 mm)</option>
+            <option value="narrow">Dar (35×190 mm)</option>
+            <option value="custom">Özel Ölçü (mm)</option>
+          </select>
+        </div>
+
+        <div id="customSizeGroup" class="bar-group-inline">
+          <div class="bar-group" style="width:92px;">
+            <label for="widthMmInput">En (mm)</label>
+            <input type="number" id="widthMmInput" min="20" max="277" value="55" disabled />
+          </div>
+          <div class="bar-group" style="width:92px;">
+            <label for="heightMmInput">Boy (mm)</label>
+            <input type="number" id="heightMmInput" min="50" max="277" value="190" disabled />
+          </div>
+        </div>
+
+        <div class="bar-group">
+          <label for="themeSelect">Çerçeve Rengi</label>
+          <select id="themeSelect">
+            <option value="blue" selected>Klasör Mavisi</option>
+            <option value="navy">Lacivert</option>
+            <option value="black">Siyah</option>
+            <option value="red">Kırmızı</option>
+            <option value="green">Yeşil</option>
+            <option value="plain">Gri Çerçeve</option>
+          </select>
+        </div>
+
+        <div class="bar-group">
+          <label for="orientationSelect">Sayfa Yönü</label>
+          <select id="orientationSelect">
+            <option value="landscape" selected>Yatay A4 (297×210)</option>
+            <option value="portrait">Dikey A4 (210×297)</option>
+          </select>
+        </div>
+
+        <label class="check-row bar-check">
+          <input type="checkbox" id="cutLinesToggle" checked />
+          Kesim çizgileri
+        </label>
+      </div>
+
+      <div class="global-bar-queue">
+        <span class="queue-bar-label">A4 Sırtlıklar (<strong id="queueCount">1</strong>):</span>
+        <div id="spineQueue" class="spine-chips"></div>
+        <div class="queue-bar-actions">
+          <button type="button" id="addSpineBtn" class="btn btn-sm">+ Sırtlık Ekle</button>
+          <button type="button" id="dupSpineBtn" class="btn btn-sm" title="Seçili sırtlığı çoğalt">⧉ Çoğalt</button>
+          <button type="button" id="delSpineBtn" class="btn btn-sm btn-danger" title="Seçili sırtlığı sil">✕ Sil</button>
+          <button type="button" id="clearQueueBtn" class="btn btn-sm btn-danger" title="Tüm sırtlıkları sıfırla">↺ Sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALT ÇALIŞMA ALANI: Sol Öğeler & Sabit Özellikler | Sağ Tam Sığan A4 Önizleme -->
+    <div class="workspace-split">
+      <section class="card panel-card left-inspector no-print">
+        <div class="inspector-top">
+          <h2>Sırtlık Öğeleri</h2>
+          <div class="add-btn-grid">
+            <button type="button" id="addTextBtn" class="btn btn-sm">+ Metin</button>
+            <button type="button" id="addDividerBtn" class="btn btn-sm">+ Ara Bölme</button>
+            <button type="button" id="addLogoBtn" class="btn btn-sm">+ Logo</button>
+          </div>
+          <input type="file" id="logoFileInput" accept="image/*" hidden />
+          <div id="elementList" class="block-list"></div>
+        </div>
+
+        <!-- SABİT ÖZELLİKLER ALANI (Zıplamayan) -->
+        <div class="fixed-props-box">
+          <div id="emptyPropsState" class="empty-props">
+            Düzenlemek için listeden veya sırtlık üzerinden bir öğe seçin.
+          </div>
+
+          <!-- Metin Özellikleri -->
+          <div id="textEditor" class="props-content hidden">
+            <div>
+              <label for="elTextInput">Blok Metni</label>
+              <textarea id="elTextInput" placeholder="Açıklama, başlık, tarih veya no yazın..."></textarea>
+            </div>
+
+            <div class="aligned-controls-row">
+              <div>
+                <label>Metin Hizası</label>
+                <div class="align-group">
+                  <button type="button" class="align-btn" data-align="left">Sol</button>
+                  <button type="button" class="align-btn" data-align="center">Orta</button>
+                  <button type="button" class="align-btn" data-align="right">Sağ</button>
+                </div>
+              </div>
+              <div>
+                <label for="elSizeInput">Yazı Boyutu (pt)</label>
+                <div class="size-stepper">
+                  <button type="button" id="sizeDecBtn" class="stepper-btn" title="Küçült">−</button>
+                  <input type="number" id="elSizeInput" min="6" max="48" value="14" />
+                  <button type="button" id="sizeIncBtn" class="stepper-btn" title="Büyüt">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="elWidthRange">Kutu Genişliği: <strong id="elWidthVal">90%</strong></label>
+              <input type="range" id="elWidthRange" min="20" max="100" value="90" style="width:100%;" />
+            </div>
+
+            <div class="toggle-pills">
+              <label class="toggle-pill"><input type="checkbox" id="elBoldInput" /> Kalın</label>
+              <label class="toggle-pill"><input type="checkbox" id="elFilledInput" /> Renkli Bant</label>
+              <label class="toggle-pill disabled" id="elFillBetweenWrap"><input type="checkbox" id="elFillBetweenInput" disabled /> Bölme Arasını Doldur</label>
+            </div>
+
+            <div class="row-2">
+              <button type="button" id="centerTextXBtn" class="btn btn-sm">Yatay Ortala</button>
+              <button type="button" id="centerTextYBtn" class="btn btn-sm">Dikey Ortala</button>
+            </div>
+            <div class="row-2">
+              <button type="button" id="alignTextTopBtn" class="btn btn-sm">↑ Üste Sıfırla</button>
+              <button type="button" id="alignTextBottomBtn" class="btn btn-sm">↓ Alta Sıfırla</button>
+            </div>
+            <button type="button" id="centerTextBetweenBtn" class="btn btn-sm">↕ İki Ara Bölme Arasında Ortala</button>
+          </div>
+
+          <!-- Logo Özellikleri -->
+          <div id="logoEditor" class="props-content hidden">
+            <div>
+              <label for="logoWidthRange">Logo Boyutu: <strong id="logoWidthVal">60%</strong></label>
+              <input type="range" id="logoWidthRange" min="10" max="95" value="60" style="width:100%;" />
+            </div>
+            <div class="row-2">
+              <button type="button" id="centerLogoXBtn" class="btn btn-sm">Yatay Ortala</button>
+              <button type="button" id="centerLogoYBtn" class="btn btn-sm">Dikey Ortala</button>
+            </div>
+            <button type="button" id="centerLogoBetweenBtn" class="btn btn-sm">↕ İki Ara Bölme Arasında Ortala</button>
+          </div>
+
+          <!-- Ara Bölme Özellikleri -->
+          <div id="dividerEditor" class="props-content hidden">
+            <div class="row-2">
+              <div>
+                <label for="divThicknessInput">Çizgi Kalınlığı (mm)</label>
+                <input type="number" id="divThicknessInput" min="0.2" max="5" step="0.1" value="0.5" />
+              </div>
+              <div>
+                <label for="divStyleSelect">Çizgi Stili</label>
+                <select id="divStyleSelect">
+                  <option value="solid" selected>Düz Çizgi</option>
+                  <option value="dashed">Kesik Çizgi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card panel-card preview-card">
+        <div id="sheetsViewport" class="sheets-viewport"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../core/storage.js"></script>
+  <script src="../../core/utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+          onerror="var s=document.createElement('script');s.src='https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';document.head.appendChild(s);"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofis Araç Kiti</title>
+  <link rel="stylesheet" href="core/theme.css" />
+  <style>
+    .storage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .memory-wrap {
+      position: relative;
+    }
+
+    .memory-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .memory-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+      background: #f1f5f9;
+    }
+
+    .memory-btn.warn {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .memory-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 310px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      padding: 14px;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .memory-popover.open {
+      display: flex;
+    }
+
+    .memory-pop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .memory-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .memory-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .memory-bar-fill.warn {
+      background: var(--danger);
+    }
+
+    .memory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .memory-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .memory-row-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .memory-row-size {
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .storage-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-right: 4px;
+    }
+
+    .home-main {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .search-wrap {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      padding-left: 38px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    /* Dairesel Araç Kadranı */
+    .dial-stage {
+      position: relative;
+      width: 470px;
+      height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto;
+    }
+
+    .dial-orbit {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      border: 2px dashed #cbd5e1;
+      animation: dialRotate 36s linear infinite;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .dial-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .dial-orbit-dot {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.55), 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    @keyframes dialRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Merkez Bilgi Ekranı */
+    .dial-hub {
+      position: relative;
+      z-index: 2;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dial-hub.active-tool {
+      border-color: #93c5fd;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.14);
+    }
+
+    .hub-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .hub-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .hub-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hub-hint {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .hub-hint.muted {
+      color: var(--muted);
+    }
+
+    /* Kadran Üzerindeki Araç Düğümleri */
+    .dial-node {
+      position: absolute;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .dial-node:hover:not(.planned),
+    .dial-node:focus-visible:not(.planned) {
+      transform: translate(-50%, -50%) scale(1.09);
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.22);
+      outline: none;
+    }
+
+    .dial-node.planned {
+      opacity: 0.62;
+      cursor: default;
+      border-style: dashed;
+    }
+
+    .dial-node.dimmed {
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .node-icon {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .node-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .hub-open-btn {
+      display: none;
+      margin-top: 4px;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+    }
+
+    .dial-hub.active-tool .hub-open-btn {
+      display: inline-flex;
+    }
+
+    @media (max-width: 560px) {
+      .dial-stage {
+        width: 340px;
+        height: 340px;
+      }
+      .dial-hub {
+        width: 176px;
+        height: 176px;
+        padding: 14px;
+        gap: 4px;
+      }
+      .hub-icon { font-size: 1.5rem; }
+      .hub-title { font-size: 0.85rem; }
+      .hub-desc { font-size: 0.7rem; -webkit-line-clamp: 3; }
+      .dial-node {
+        width: 86px;
+        height: 86px;
+        padding: 6px;
+      }
+      .node-icon { font-size: 1.35rem; }
+      .node-label { font-size: 0.64rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span style="font-size:1.3rem;">🧰</span>
+      <h1 id="appTitle">Ofis Araç Kiti</h1>
+    </div>
+
+    <div class="storage-actions">
+      <span id="storageStatus" class="storage-status"></span>
+      <div class="memory-wrap">
+        <button type="button" id="memoryBtn" class="memory-btn" title="Araçlara göre tarayıcı bellek kullanımını gör">
+          Bellek: 0 B / 4.5 MB ▾
+        </button>
+        <div id="memoryPopover" class="memory-popover">
+          <div class="memory-pop-head">
+            <span>Tarayıcı Bellek Kullanımı</span>
+            <span id="memoryTotalText" style="color:var(--muted); font-weight:600;">0 B</span>
+          </div>
+          <div class="memory-bar">
+            <div id="memoryBarFill" class="memory-bar-fill"></div>
+          </div>
+          <div id="memoryList" class="memory-list"></div>
+        </div>
+      </div>
+      <button type="button" id="exportStorageBtn" class="btn btn-sm" title="Kayıtlı form ve ön ek hafızasını JSON olarak indir">Dışa Aktar</button>
+      <button type="button" id="importStorageBtn" class="btn btn-sm" title="Yedek JSON dosyasından hafızayı geri yükle">İçe Aktar</button>
+      <button type="button" id="resetStorageBtn" class="btn btn-sm btn-danger" title="Tarayıcıdaki tüm kayıtlı verileri temizle">Belleği Sıfırla</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Araç ara (ör. PDF, etiket, görsel)..." autocomplete="off" />
+    </div>
+
+    <div id="dialStage" class="dial-stage">
+      <div class="dial-orbit">
+        <span class="dial-orbit-dot"></span>
+      </div>
+
+      <div id="dialHub" class="dial-hub">
+        <div id="hubIcon" class="hub-icon">🧰</div>
+        <div id="hubTitle" class="hub-title">Araç Seçin</div>
+        <div id="hubDesc" class="hub-desc">Açıklamasını görmek için kadran üzerindeki araçların üzerine gelin.</div>
+        <div id="hubHint" class="hub-hint muted"></div>
+        <a id="hubOpenBtn" class="btn btn-primary btn-sm hub-open-btn" href="#">Aracı Aç →</a>
+      </div>
+
+      <div id="dialNodes"></div>
+    </div>
+  </main>
+
+  <script src="config/tools.js"></script>
+  <script src="core/storage.js"></script>
+  <script src="core/utils.js"></script>
+  <script>
+    (function () {
+      const cfg = window.OfisKit.CONFIG;
+      const Storage = window.OfisKit.Storage;
+      const Utils = window.OfisKit.Utils;
+
+      document.getElementById("appTitle").textContent = cfg.appName;
+
+      const searchInput = document.getElementById("searchInput");
+      const dialStage = document.getElementById("dialStage");
+      const dialNodes = document.getElementById("dialNodes");
+      const dialHub = document.getElementById("dialHub");
+      const hubIcon = document.getElementById("hubIcon");
+      const hubTitle = document.getElementById("hubTitle");
+      const hubDesc = document.getElementById("hubDesc");
+      const hubHint = document.getElementById("hubHint");
+      const hubOpenBtn = document.getElementById("hubOpenBtn");
+
+      const storageStatus = document.getElementById("storageStatus");
+      const memoryBtn = document.getElementById("memoryBtn");
+      const memoryPopover = document.getElementById("memoryPopover");
+      const memoryTotalText = document.getElementById("memoryTotalText");
+      const memoryBarFill = document.getElementById("memoryBarFill");
+      const memoryList = document.getElementById("memoryList");
+      const exportStorageBtn = document.getElementById("exportStorageBtn");
+      const importStorageBtn = document.getElementById("importStorageBtn");
+      const resetStorageBtn = document.getElementById("resetStorageBtn");
+      const importFileInput = document.getElementById("importFileInput");
+
+      function renderMemoryUsage() {
+        const report = Storage.getUsageReport();
+        const pct = Math.min(100, Math.round((report.totalBytes / report.maxBytes) * 100));
+        const isWarn = pct >= 82;
+
+        memoryBtn.textContent = `Bellek: ${Utils.formatBytes(report.totalBytes)} / 4.50 MB ▾`;
+        memoryBtn.classList.toggle("warn", isWarn);
+        memoryTotalText.textContent = `%${pct} (${Utils.formatBytes(report.totalBytes)})`;
+        memoryBarFill.style.width = pct + "%";
+        memoryBarFill.classList.toggle("warn", isWarn);
+
+        memoryList.innerHTML = "";
+        report.breakdown.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "memory-row";
+
+          const left = document.createElement("span");
+          left.className = "memory-row-name";
+          left.textContent = `${item.icon} ${item.name}`;
+
+          const right = document.createElement("span");
+          right.className = "memory-row-size";
+          right.textContent = Utils.formatBytes(item.bytes);
+
+          row.append(left, right);
+          memoryList.appendChild(row);
+        });
+      }
+
+      memoryBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        renderMemoryUsage();
+        memoryPopover.classList.toggle("open");
+      });
+
+      document.addEventListener("click", e => {
+        if (!memoryPopover.contains(e.target) && e.target !== memoryBtn) {
+          memoryPopover.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") memoryPopover.classList.remove("open");
+      });
+
+      window.addEventListener("focus", renderMemoryUsage);
+      window.addEventListener("storage", renderMemoryUsage);
+
+      let statusTimer = null;
+      function showStorageStatus(msg, isError = false) {
+        storageStatus.style.color = isError ? "var(--danger)" : "var(--success)";
+        storageStatus.textContent = msg;
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => { storageStatus.textContent = ""; }, 3500);
+      }
+
+      function setHubDefault() {
+        dialHub.classList.remove("active-tool");
+        hubIcon.textContent = "🧰";
+        hubTitle.textContent = "Araç Seçin";
+        hubDesc.textContent = "Açıklamasını görmek için kadran üzerindeki araçların üzerine gelin.";
+        hubHint.textContent = "";
+        hubHint.className = "hub-hint muted";
+        hubOpenBtn.removeAttribute("href");
+      }
+
+      function setHubTool(tool) {
+        const isPlanned = tool.status === "planned";
+        dialHub.classList.toggle("active-tool", !isPlanned);
+        hubIcon.textContent = tool.icon;
+        hubTitle.textContent = tool.title;
+        hubDesc.textContent = tool.description;
+        hubHint.textContent = isPlanned ? "Planlandı (Yakında)" : "";
+        hubHint.className = "hub-hint" + (isPlanned ? " muted" : "");
+        if (!isPlanned) {
+          hubOpenBtn.href = tool.path;
+        } else {
+          hubOpenBtn.removeAttribute("href");
+        }
+      }
+
+      let lastSingleMatch = null;
+
+      function renderDial() {
+        const q = searchInput.value.toLowerCase().trim();
+        const tools = cfg.tools;
+        const stageSize = dialStage.clientWidth || 470;
+        const radius = Math.round(stageSize * 0.405);
+        const center = stageSize / 2;
+
+        dialNodes.innerHTML = "";
+        const matched = [];
+
+        tools.forEach((tool, idx) => {
+          const isMatch = !q || tool.title.toLowerCase().includes(q) || tool.description.toLowerCase().includes(q);
+          if (isMatch) matched.push(tool);
+
+          const isPlanned = tool.status === "planned";
+          const angle = (idx / tools.length) * Math.PI * 2 - Math.PI / 2;
+          const x = center + Math.cos(angle) * radius;
+          const y = center + Math.sin(angle) * radius;
+
+          const node = document.createElement(isPlanned ? "div" : "a");
+          if (!isPlanned) node.href = tool.path;
+          node.className = "dial-node" + (isPlanned ? " planned" : "") + (!isMatch ? " dimmed" : "");
+          node.style.left = x + "px";
+          node.style.top = y + "px";
+
+          const iconEl = document.createElement("span");
+          iconEl.className = "node-icon";
+          iconEl.textContent = tool.icon;
+
+          const labelEl = document.createElement("span");
+          labelEl.className = "node-label";
+          labelEl.textContent = tool.shortTitle || tool.title;
+
+          node.append(iconEl, labelEl);
+          node.addEventListener("mouseenter", () => setHubTool(tool));
+          node.addEventListener("focus", () => setHubTool(tool));
+
+          dialNodes.appendChild(node);
+        });
+
+        lastSingleMatch = matched.length === 1 ? matched[0] : null;
+
+        if (q && lastSingleMatch) {
+          setHubTool(lastSingleMatch);
+        } else if (q && matched.length === 0) {
+          dialHub.classList.remove("active-tool");
+          hubIcon.textContent = "🔍";
+          hubTitle.textContent = "Sonuç Yok";
+          hubDesc.textContent = "Aramanızla eşleşen bir araç bulunamadı.";
+          hubHint.textContent = "";
+          hubOpenBtn.removeAttribute("href");
+        } else {
+          setHubDefault();
+        }
+      }
+
+      dialStage.addEventListener("mouseleave", () => {
+        if (lastSingleMatch) setHubTool(lastSingleMatch);
+        else setHubDefault();
+      });
+
+      searchInput.addEventListener("input", renderDial);
+      searchInput.addEventListener("keydown", e => {
+        if (e.key === "Enter" && lastSingleMatch && lastSingleMatch.status !== "planned") {
+          window.location.href = lastSingleMatch.path;
+        }
+      });
+      window.addEventListener("resize", renderDial);
+
+      let backupDirHandle = null;
+
+      exportStorageBtn.addEventListener("click", async () => {
+        const payload = Storage.exportAll();
+        const count = Object.keys(payload.data || {}).length;
+        if (count === 0) {
+          showStorageStatus("Dışa aktarılacak kayıt yok.", true);
+          return;
+        }
+        const json = JSON.stringify(payload, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const filename = `ofiskit-yedek-${Utils.buildTimestampCode()}.json`;
+
+        if (window.showDirectoryPicker && location.protocol !== "file:") {
+          try {
+            if (!backupDirHandle) {
+              backupDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+            }
+            const fileHandle = await backupDirHandle.getFileHandle(filename, { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            showStorageStatus(`${count} kayıt yedeklendi (${filename}).`);
+            return;
+          } catch (err) {
+            if (err.name === "AbortError") {
+              showStorageStatus("Yedekleme iptal edildi.", true);
+              return;
+            }
+            backupDirHandle = null;
+          }
+        }
+
+        const res = await Utils.saveBlob(blob, filename, "application/json", ".json", "JSON Yedek Dosyası");
+        if (res !== "cancelled") {
+          showStorageStatus(`${count} kayıt indirildi (${filename}).`);
+        }
+      });
+
+      importStorageBtn.addEventListener("click", () => {
+        importFileInput.value = "";
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const currentReport = Storage.getUsageReport();
+          if (currentReport.totalBytes > 0 && !confirm("Mevcut tarayıcı belleği yedek dosyasındaki verilerle değiştirilecek. Devam edilsin mi?")) {
+            return;
+          }
+          const count = Storage.importAll(parsed);
+          renderMemoryUsage();
+          showStorageStatus(`${count} kayıt içe aktarıldı.`);
+        } catch (err) {
+          showStorageStatus("Hata: " + (err.message || "Dosya okunamadı"), true);
+        }
+      });
+
+      resetStorageBtn.addEventListener("click", () => {
+        if (!confirm("Tarayıcıdaki tüm kayıtlı form ve ön ek verileri silinecek. Emin misiniz?")) return;
+        const removed = Storage.clearAll();
+        renderMemoryUsage();
+        showStorageStatus(`${removed} kayıt sıfırlandı.`);
+      });
+
+      Storage.cleanupLegacy();
+      renderMemoryUsage();
+      renderDial();
+    })();
+  </script>
+</body>
+</html>

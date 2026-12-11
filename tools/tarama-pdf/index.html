@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Oluşturma</title>
+  <link rel="stylesheet" href="../../core/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn btn-sm">← Ana Sayfa</a>
+      <h1>📄 PDF Oluşturma</h1>
+    </div>
+    <button id="clearBtn" class="btn btn-sm btn-danger" style="display:none;">Tümünü Temizle</button>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="error-banner"></div>
+
+    <section class="card">
+      <div class="upload-split">
+        <div id="dropzone" class="dropzone">
+          <div class="drop-icon">📁</div>
+          <p class="drop-title">PDF, JPG veya PNG dosyalarını buraya sürükleyip bırakın</p>
+          <p class="drop-hint">veya <span class="link-text">bilgisayardan seçin</span> (Mevcut PDF'leri açıp sayfa düzenleyebilir, yeni görsel ekleyebilirsiniz)</p>
+        </div>
+        <div class="folder-match-panel">
+          <button type="button" id="openNameMatchBtn" class="folder-panel-btn" title="Dosya adlarını yapıştırıp seçilen klasörde eşleşenleri ekleyin">
+            <span class="fp-icon">📋</span>
+            <span class="fp-title">Dosya Adı Gir</span>
+            <span id="folderInfoText" class="fp-sub">Klasörden listeyle bul</span>
+          </button>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*" multiple hidden />
+      <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+
+      <div id="gridToolbar" class="grid-toolbar" style="display:none;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="pageCountBadge" class="badge">0 Sayfa</span>
+          <button type="button" id="sortAscBtn" class="btn btn-sm">Ada Göre Sırala (A-Z)</button>
+          <button type="button" id="sortDescBtn" class="btn btn-sm">Ters Çevir</button>
+        </div>
+        <label class="ocr-toggle-pill" title="Görsellerdeki Türkçe metinleri tarayıp PDF'i Ctrl+F ile aranabilir yapar">
+          <input type="checkbox" id="ocrToggle" />
+          OCR etkinleştir
+        </label>
+      </div>
+
+      <div id="pagesGrid" class="pages-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="form-grid">
+        <div>
+          <label for="fProject">1. Proje Yeri</label>
+          <div class="mem-wrap"><input type="text" id="fProject" placeholder="Örn: Proje Yeri" autocomplete="off" /></div>
+        </div>
+        <div>
+          <label for="fFirm">2. Firma</label>
+          <div class="mem-wrap"><input type="text" id="fFirm" placeholder="Örn: Firma Adı" autocomplete="off" /></div>
+        </div>
+        <div>
+          <label for="fSubject">3. Konu / No</label>
+          <div class="mem-wrap"><input type="text" id="fSubject" placeholder="Örn: Hkd-02 veya Keşif" autocomplete="off" /></div>
+        </div>
+        <div>
+          <label for="fDate">4. Tarih</label>
+          <input type="date" id="fDate" />
+        </div>
+        <div>
+          <label for="fRev">5. Revizyon (Varsa)</label>
+          <div class="mem-wrap"><input type="text" id="fRev" placeholder="Örn: r1, r2" autocomplete="off" /></div>
+        </div>
+        <div>
+          <label for="fStatus">6. Durum</label>
+          <div class="mem-wrap"><input type="text" id="fStatus" placeholder="Örn: taslak, onaylı" autocomplete="off" /></div>
+        </div>
+      </div>
+
+      <div class="settings-split">
+        <div class="setting-box">
+          <div>
+            <label for="pageMargin">Sayfa Kenar Boşluğu (A4 Yerleşimi)</label>
+            <select id="pageMargin">
+              <option value="none">Tam Sayfa (Boşluksuz)</option>
+              <option value="narrow" selected>Dar Kenar Boşluğu (6 mm)</option>
+              <option value="medium">Orta Kenar Boşluğu (15 mm)</option>
+              <option value="wide">Geniş Kenar Boşluğu (25 mm)</option>
+              <option value="original">Orijinal Görsel Boyutu (A4 Zorlama)</option>
+            </select>
+            <div class="hint">Etiketsiz PDF sayfaları orijinal vektör yapısını korur; görseller seçili A4 kenar boşluğuna göre yerleşir.</div>
+          </div>
+        </div>
+
+        <div class="setting-box">
+          <div>
+            <label for="qualityRange">JPEG Sıkıştırma Kalitesi: <strong id="qualityVal">82%</strong></label>
+            <input type="range" id="qualityRange" min="40" max="100" value="82" style="width:100%;" />
+            <div class="hint">%80 civarı idealdir. %40'a indikçe dosya küçülür ama küçük yazılar bulanıklaşır.</div>
+          </div>
+          <label class="check-row" style="padding-top:6px; border-top:1px solid var(--border);">
+            <input type="checkbox" id="asciiToggle" />
+            Dosya adında Türkçe karakterleri sadeleştir (ş→s, ğ→g)
+          </label>
+        </div>
+      </div>
+
+      <div class="filename-preview">
+        <span style="color:var(--muted); font-size:0.76rem; display:block;">Oluşacak Dosya Adı:</span>
+        <strong id="previewName">Tarama.pdf</strong>
+      </div>
+
+      <div class="action-bar">
+        <span id="statusMsg" class="status-msg"></span>
+        <div class="action-bar-right">
+          <label class="log-toggle-pill" title="Açıkken indirilen PDF otomatik olarak Kayıt Tablosuna kaydedilir">
+            <input type="checkbox" id="logRecordToggle" checked />
+            Kayıt defterine ekle
+          </label>
+          <button id="generateBtn" class="btn btn-primary" disabled>PDF Oluştur ve İndir</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KLASÖRDEN DOSYA ADI EŞLEŞTİRME MODALI (TEK SEFERLİK) -->
+  <div id="nameMatchModal" class="modal-backdrop">
+    <div class="modal name-match-modal">
+      <div class="modal-head">
+        <strong>📋 Klasörden Dosya Adıyla Ekle</strong>
+        <button type="button" id="closeNameMatchBtn" class="btn btn-sm">✕</button>
+      </div>
+      <div class="name-match-body">
+        <div class="match-folder-bar">
+          <span id="modalFolderStatus" class="match-folder-status">Henüz klasör seçilmedi.</span>
+          <button type="button" id="modalChangeFolderBtn" class="btn btn-sm">📂 Klasör Seç / Değiştir</button>
+        </div>
+
+        <div>
+          <label for="nameListInput">Dosya Adları (Hafızada tutulmaz — tek seferliktir)</label>
+          <textarea id="nameListInput" rows="10" autocomplete="off" placeholder="Her satıra bir dosya adı girin veya Excel'den kopyalayıp yapıştırın.&#10;Örn:&#10;Fatura_001&#10;Makbuz_02.pdf&#10;Ek_03.jpg"></textarea>
+          <div class="hint">Uzantılı (dosya.pdf) veya uzantısız (dosya) yazabilirsiniz. Klasördeki tüm dosyalar değil, yalnızca listede eşleşenler okunup eklenir.</div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="preserveOrderChk" checked />
+          Girilen liste sırasına göre ekle
+        </label>
+
+        <div id="matchSummary" class="match-summary"></div>
+        <div id="unmatchedBox" class="unmatched-box" style="display:none;"></div>
+      </div>
+      <div class="name-match-foot">
+        <button type="button" id="cancelNameMatchBtn" class="btn btn-sm">İptal</button>
+        <button type="button" id="applyNameMatchBtn" class="btn btn-primary btn-sm" disabled>Eşleşenleri Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETİKETLEME STÜDYOSU -->
+  <div id="labelModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong id="modalTitle">Sayfa 1 - Etiket Düzenleyici</strong>
+          <button type="button" id="prevPageBtn" class="btn btn-sm">← Önceki</button>
+          <button type="button" id="nextPageBtn" class="btn btn-sm">Sonraki →</button>
+          <span style="font-size:0.76rem; color:var(--muted);">(Klavye ← / → ile geç)</span>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn btn-primary btn-sm">Kaydet ve Kapat</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="stageWrap" class="stage-wrap">
+          <div id="stage" class="stage">
+            <img id="stageImg" alt="Önizleme" />
+            <div id="stageStripTop" class="stage-strip top" style="display:none;">
+              <span id="topTextPreview" class="strip-text-el"></span>
+              <span id="topDatePreview" class="strip-date-el"></span>
+            </div>
+            <div id="stageStripBottom" class="stage-strip bottom" style="display:none;">
+              <span id="bottomTextPreview" class="strip-text-el"></span>
+              <span id="bottomDatePreview" class="strip-date-el"></span>
+            </div>
+            <div id="stageLabelsLayer"></div>
+          </div>
+        </div>
+
+        <div class="editor-panel">
+          <div class="panel-section strips-compact">
+            <div class="strips-head">
+              <h3>1. Bilgi Şeritleri</h3>
+              <button type="button" id="applyStripsAllBtn" class="btn btn-sm">Tümüne Uygula</button>
+            </div>
+
+            <div class="strip-compact-block">
+              <label class="check-row strip-toggle-label">
+                <input type="checkbox" id="topEnabled" />
+                Üst Şerit
+              </label>
+              <div id="topFields" class="strip-fields strip-inline disabled">
+                <input type="text" id="topDesc" placeholder="Üst şerit açıklaması (Proje / Blok / Kat)..." />
+                <input type="date" id="topDate" title="Üst Şerit Tarihi" />
+              </div>
+            </div>
+
+            <div class="strip-compact-block">
+              <label class="check-row strip-toggle-label">
+                <input type="checkbox" id="bottomEnabled" />
+                Alt Şerit
+              </label>
+              <div id="bottomFields" class="strip-fields strip-inline disabled">
+                <input type="text" id="bottomDesc" placeholder="Alt şerit açıklaması (İmalat / Kontrol)..." />
+                <input type="date" id="bottomDate" title="Alt Şerit Tarihi" />
+              </div>
+            </div>
+
+            <div id="stripApplyFeedback" class="strip-apply-feedback"></div>
+          </div>
+
+          <div class="panel-section">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>2. Serbest Etiketler (Çoklu)</h3>
+              <button type="button" id="addLabelBtn" class="btn btn-primary btn-sm">+ Etiket Ekle</button>
+            </div>
+            <div class="hint">Görsel üzerinde sürükleyebilir veya hızlı konum seçebilirsin.</div>
+
+            <div id="labelList" class="label-list"></div>
+
+            <div id="selectedLabelControls" style="border-top:1px solid var(--border); padding-top:10px; display:none; flex-direction:column; gap:8px;">
+              <div><label for="lblText">Seçili Etiket Metni</label><input type="text" id="lblText" placeholder="Açıklama yaz..." /></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                  <label for="lblSize">Yazı Boyutu</label>
+                  <select id="lblSize">
+                    <option value="sm">Küçük</option>
+                    <option value="md" selected>Orta</option>
+                    <option value="lg">Büyük</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="lblTheme">Renk Stili</label>
+                  <select id="lblTheme">
+                    <option value="dark">Koyu Kutu / Beyaz</option>
+                    <option value="light">Beyaz Kutu / Koyu</option>
+                    <option value="red">Kırmızı Vurgu</option>
+                    <option value="yellow">Sarı Vurgu</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label>Hızlı Konumlandır</label>
+                <div class="pos-grid">
+                  <button type="button" class="btn" data-pos="0.14,0.12">Sol Üst</button>
+                  <button type="button" class="btn" data-pos="0.50,0.12">Üst Orta</button>
+                  <button type="button" class="btn" data-pos="0.86,0.12">Sağ Üst</button>
+                  <button type="button" class="btn" data-pos="0.14,0.50">Sol Orta</button>
+                  <button type="button" class="btn" data-pos="0.50,0.50">Merkez</button>
+                  <button type="button" class="btn" data-pos="0.86,0.50">Sağ Orta</button>
+                  <button type="button" class="btn" data-pos="0.14,0.88">Sol Alt</button>
+                  <button type="button" class="btn" data-pos="0.50,0.88">Alt Orta</button>
+                  <button type="button" class="btn" data-pos="0.86,0.88">Sağ Alt</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ortak çekirdek -->
+  <script src="../../core/storage.js"></script>
+  <script src="../../core/utils.js"></script>
+
+  <!-- PDF & OCR Kütüphaneleri -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+          onerror="var s=document.createElement('script');s.src='https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';document.head.appendChild(s);"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- Araç Modülleri -->
+  <script src="pdf-engine.js"></script>
+  <script src="studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF & Evrak Kayıt Tablosu</title>
+  <link rel="stylesheet" href="../../core/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn btn-sm">← Ana Sayfa</a>
+      <h1>📋 PDF & Evrak Kayıt Tablosu</h1>
+      <span id="logTotalInfo" class="badge">0 Kayıt</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="tableStatus" class="table-status"></span>
+      <button type="button" id="backupAllBtn" class="btn btn-sm" title="Tablodaki tüm kayıtları ayrı JSON olarak yedekle">💾 Tümünü Yedekle</button>
+      <button type="button" id="backupSelectedBtn" class="btn btn-sm" disabled title="Yalnızca seçili satırları JSON olarak yedekle">💾 Seçileni Yedekle</button>
+      <button type="button" id="restoreBackupBtn" class="btn btn-primary btn-sm" title="Tablo yedeği JSON dosyasından geri yükle">📂 Yedekten Yükle</button>
+      <input type="file" id="restoreFileInput" accept=".json,application/json" hidden />
+    </div>
+  </header>
+
+  <main class="kayit-container">
+    <section class="card" style="margin-bottom:0;">
+      <div id="logDropzone" class="log-dropzone">
+        <div class="drop-icon">📁</div>
+        <p class="drop-title">Dışarıdan dosya sürükleyip bırakın</p>
+        <p class="drop-hint">veya <span class="link-text">bilgisayardan seçin</span> — dosya adı, uzantısı ve oluşturma tarihi otomatik olarak tabloya işlenir</p>
+      </div>
+      <input type="file" id="logFileInput" multiple hidden />
+    </section>
+
+    <section class="card" style="margin-bottom:0;">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <input type="text" id="searchInput" placeholder="Dosya adı, uzantı, tarih veya grup ara..." autocomplete="off" />
+          <select id="sortSelect" title="Sıralama Ölçütü">
+            <option value="manual" selected>Manuel Sıra (↑ / ↓)</option>
+            <option value="date-desc">Eklenme Tarihi (Yeni → Eski)</option>
+            <option value="date-asc">Eklenme Tarihi (Eski → Yeni)</option>
+            <option value="fileDate-desc">Oluşturma Tarihi (Yeni → Eski)</option>
+            <option value="fileDate-asc">Oluşturma Tarihi (Eski → Yeni)</option>
+            <option value="name-asc">Dosya Adı (A → Z)</option>
+            <option value="name-desc">Dosya Adı (Z → A)</option>
+            <option value="ext-asc">Uzantı (A → Z)</option>
+            <option value="ext-desc">Uzantı (Z → A)</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <div class="btn-group">
+            <button type="button" id="selectGroupBtn" class="btn btn-sm" disabled title="Görüntülenen aktif gruptaki tüm kayıtları seç">☑ Grubu Seç</button>
+            <button type="button" id="clearSelectionBtn" class="btn btn-sm" disabled title="Tüm satır seçimlerini kaldır">☐ Seçimi Kaldır</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="addManualLogBtn" class="btn btn-sm">+ Yeni Kayıt</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="deleteSelectedLogsBtn" class="btn btn-sm btn-danger" disabled>✕ Seçileni Sil</button>
+            <button type="button" id="deleteAllLogsBtn" class="btn btn-sm btn-danger" disabled>Tümünü Sil</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="resetBackupFlagBtn" class="btn btn-sm" disabled title="Seçili kayıtların (seçili yoksa tümünün) yedek grubu işaretini sıfırla">↺ Yedek Sıfırla</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="groupBar" class="group-bar hidden">
+        <span class="group-bar-label">Gruplar:</span>
+        <div id="groupChips" class="group-chips"></div>
+      </div>
+
+      <div class="log-table-wrap">
+        <table id="logTable" class="log-table">
+          <thead>
+            <tr>
+              <th style="width:36px;"></th>
+              <th class="sortable" data-sort="name" data-col="name">
+                Dosya Adı<span class="sort-ind"></span>
+              </th>
+              <th class="sortable" data-sort="ext" data-col="ext" style="width:82px; text-align:center;">
+                Uzantı<span class="sort-ind"></span>
+              </th>
+              <th class="sortable" data-sort="fileDate" data-col="fileDate" style="width:152px;">
+                Oluşturma Tarihi<span class="sort-ind"></span>
+              </th>
+              <th class="sortable" data-sort="date" data-col="date" style="width:152px;">
+                Eklenme Tarihi<span class="sort-ind"></span>
+              </th>
+              <th style="width:104px; text-align:center;">Sıra / Sil</th>
+              <th style="width:64px; text-align:center;" title="Yedek Durumu / Grubu">Durum</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+        <div id="logEmptyState" class="log-empty">Henüz kayıt yok. PDF Oluşturma'dan PDF indirdiğinizde veya yukarıya dosya bıraktığınızda burada listelenir.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- YEDEK YÜKLEME MODU MODALI -->
+  <div id="importModeModal" class="modal-backdrop">
+    <div class="import-modal">
+      <h3>Yedek Nasıl Yüklensin?</h3>
+      <p id="importModeDesc" class="import-desc"></p>
+      <div class="import-actions">
+        <button type="button" id="importAppendBtn" class="btn btn-primary">➕ Mevcutlara Ekle (Üst Üste Birleştir)</button>
+        <button type="button" id="importReplaceBtn" class="btn btn-danger">♻️ Üzerine Yaz (Mevcutları Değiştir)</button>
+        <button type="button" id="importCancelBtn" class="btn">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../core/storage.js"></script>
+  <script src="../../core/utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
