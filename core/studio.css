@@ -1,0 +1,157 @@
+/* Etiketleme Stüdyosu (Modal — tarama-pdf ve sayfa-gruplama ortak) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1180px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.modal-head {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.modal-body { flex: 1; display: grid; grid-template-columns: 1fr 360px; overflow: hidden; min-height: 0; }
+@media (max-width: 860px) { .modal-body { grid-template-columns: 1fr; overflow-y: auto; } }
+
+.stage-wrap {
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  background: #0f172a;
+}
+.stage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.stage-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  line-height: 1.25;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 2;
+  box-sizing: border-box;
+}
+.stage-strip.top { top: 0; }
+.stage-strip.bottom { bottom: 0; }
+.strip-text-el {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-weight: 600;
+}
+.strip-date-el {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  text-align: right;
+}
+
+#stageLabelsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stage-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 90%;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: move;
+  pointer-events: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: center;
+  border: 2px solid transparent;
+  user-select: none;
+  touch-action: none;
+  z-index: 3;
+}
+.stage-label.selected { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4); }
+
+.editor-panel { border-left: 1px solid var(--border); padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #fff; }
+.panel-section { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; gap: 9px; }
+.panel-section h3 { font-size: 0.86rem; color: var(--text); }
+.strips-compact { padding: 10px; gap: 7px; }
+.strips-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.strips-head .btn-sm { padding: 3px 8px; font-size: 0.74rem; }
+.strip-compact-block { display: flex; flex-direction: column; gap: 4px; }
+.strip-toggle-label { font-size: 0.8rem; font-weight: 700; }
+.strip-fields { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.strip-fields.strip-inline { display: grid; grid-template-columns: 1fr 122px; gap: 6px; padding-top: 0; }
+.strip-fields.strip-inline input { padding: 6px 8px; font-size: 0.82rem; }
+.strip-fields.disabled { opacity: 0.45; pointer-events: none; }
+
+.pos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.pos-grid .btn { font-size: 0.72rem; padding: 5px 4px; }
+
+.label-list { display: flex; flex-direction: column; gap: 6px; }
+.label-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 9px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.label-item.active { border-color: var(--primary); background: #eff6ff; }
+
+.strip-apply-feedback {
+  font-size: 0.76rem;
+  color: var(--success);
+  font-weight: 600;
+  text-align: center;
+}
+.strip-apply-feedback:empty { display: none; }

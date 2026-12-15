@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raporlar</title>
+  <link rel="stylesheet" href="../../core/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn btn-sm">← Ana Sayfa</a>
+      <h1>📊 Raporlar</h1>
+      <span id="recordCountBadge" class="badge">0 Kayıt</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="statusMsg" class="status-msg"></span>
+
+      <div class="topbar-group">
+        <button type="button" id="toggleSettingsBtn" class="btn btn-sm" title="Rapor ayarları, evrak türleri ve isim eşleştirme kuralları">
+          ⚙️ Ayarlar
+        </button>
+      </div>
+
+      <div class="topbar-group">
+        <button type="button" id="exportCsvBtn" class="btn btn-sm" disabled title="Aktif sekmenin tablolarını CSV olarak indir">📥 CSV</button>
+        <button type="button" id="exportMdBtn" class="btn btn-sm" disabled title="Aktif sekmenin tablolarını Markdown (.md) olarak indir">📝 MD</button>
+        <button type="button" id="exportPdfBtn" class="btn btn-sm" disabled title="Aktif sekmenin her tablosunu ayrı sayfada PDF olarak indir">📄 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rapor-container">
+    <!-- İLK YÜKLEME ALANI -->
+    <section id="sourceWelcome" class="card source-welcome-card">
+      <div class="source-welcome-head">
+        <h2>Rapor Kaynağı Seçin</h2>
+        <p class="source-welcome-sub">Tüm analiz ve dışa aktarım işlemleri tarayıcınızda yerel olarak yapılır.</p>
+      </div>
+
+      <div class="source-split-grid">
+        <div class="source-option source-option-live">
+          <div class="source-option-icon">📋</div>
+          <h3>Kayıt Tablosu'ndan Yükle</h3>
+          <p class="source-option-desc">
+            Tarayıcı hafızasındaki güncel Kayıt Tablosu kayıtlarını doğrudan çekerek anlık rapor oluşturur.
+          </p>
+          <button type="button" id="dropLoadLiveBtn" class="btn btn-primary">📋 Kayıt Tablosu'ndan Yükle</button>
+        </div>
+
+        <div id="dropzone" class="source-option source-option-drop">
+          <div class="source-option-icon">📂</div>
+          <h3>Yedek JSON Dosyası</h3>
+          <p class="source-option-desc">
+            Dışa aktarılmış <code>.json</code> yedek dosyasını bu alana sürükleyin veya dosya seçin.
+          </p>
+          <button type="button" id="dropPickBtn" class="btn">📂 JSON Dosyası Seç</button>
+          <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- AKTİF KAYNAK ŞERİDİ -->
+    <section id="sourceBar" class="source-bar hidden">
+      <div class="source-info">
+        <span class="source-badge">AKTİF KAYNAK</span>
+        <strong id="sourceTitle">—</strong>
+        <span id="sourceMeta" class="source-meta"></span>
+      </div>
+      <div class="source-actions">
+        <button type="button" id="nonStandardJumpBtn" class="btn btn-sm btn-warn hidden" title="Standart dışı kayıtları incele">⚠️ 0 Standart Dışı</button>
+        <button type="button" id="backToSourceBtn" class="btn btn-sm" title="Başka bir kaynak seçmek için açılış ekranına dön">← Kaynak Seç</button>
+      </div>
+    </section>
+
+    <!-- KULLANICI AYARLARI, EVRAK TÜRLERİ & İSİM EŞLEŞTİRME PANELİ -->
+    <section id="settingsPanel" class="card settings-panel hidden">
+      <div class="settings-header">
+        <div>
+          <h3>⚙️ Rapor Ayarları, Evrak Türleri ve İsim Eşleştirme</h3>
+          <p class="settings-sub">Tüm ayarlar, evrak türleri ve eşleştirme kuralları tarayıcı hafızasında kalıcı olarak saklanır.</p>
+        </div>
+        <button type="button" id="resetSettingsBtn" class="btn btn-sm">↺ Varsayılana Sıfırla</button>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Sol: Hesaplama Kuralları & Evrak Türleri -->
+        <div class="settings-col">
+          <h4>Hesaplama Kuralları ve Evrak Türleri</h4>
+
+          <label class="check-row">
+            <input type="checkbox" id="settingExcludeDrafts" />
+            <span>
+              <strong>Resmi çıktı modu (Taslakları rapordan gizle)</strong>
+              <small>Onaylanmamış taslak kayıtları tablolardan ve CSV/MD/PDF çıktılarından tamamen çıkarır.</small>
+            </span>
+          </label>
+
+          <div class="alias-block" style="margin-top:14px;">
+            <label>Evrak Türleri</label>
+            <div class="alias-form">
+              <input type="text" id="catNameInput" placeholder="Yeni tür adı" />
+              <input type="text" id="catKeywordsInput" placeholder="Anahtar kelimeler (virgülle ayırın)" />
+              <button type="button" id="addCategoryBtn" class="btn btn-sm btn-primary">Ekle</button>
+              <button type="button" id="cancelEditCatBtn" class="btn btn-sm hidden">İptal</button>
+            </div>
+            <div class="cat-toggles-row">
+              <label class="cat-toggle-row" for="catHasContractorToggle" title="Kapalıyken yüklenici yerine opsiyonel yapan bilgisi kullanılır">
+                <span class="cat-toggle-title">Yüklenici var mı?</span>
+                <span class="toggle-switch">
+                  <input type="checkbox" id="catHasContractorToggle" checked />
+                  <span class="toggle-slider"></span>
+                </span>
+                <span id="catHasContractorLabel" class="cat-toggle-state is-yes">Evet</span>
+              </label>
+
+              <label class="cat-toggle-row" for="catIsSequentialToggle" title="Açıkken kayıtlar proje–yüklenici altında sıralı süreç aşamaları olarak gruplanır; kapalıyken her konu tekil evrak olarak listelenir">
+                <span class="cat-toggle-title">Süreç takibi mi?</span>
+                <span class="toggle-switch">
+                  <input type="checkbox" id="catIsSequentialToggle" />
+                  <span class="toggle-slider"></span>
+                </span>
+                <span id="catIsSequentialLabel" class="cat-toggle-state is-no">Hayır</span>
+              </label>
+            </div>
+            <div id="docCategoryList" class="alias-list"></div>
+          </div>
+        </div>
+
+        <!-- Sağ: İsim Eşleştirme Kuralları -->
+        <div class="settings-col">
+          <h4>Yüklenici &amp; Proje İsim Eşleştirme</h4>
+
+          <div class="alias-block">
+            <label>Yüklenici Birleştirme Kuralı Ekle</label>
+            <div class="alias-form">
+              <div class="mem-wrap">
+                <input type="text" id="contractorFromInput" placeholder="Eski / kısa ad" autocomplete="off" />
+              </div>
+              <span class="alias-arrow">→</span>
+              <div class="mem-wrap">
+                <input type="text" id="contractorToInput" placeholder="Hedef ad" autocomplete="off" />
+              </div>
+              <button type="button" id="addContractorAliasBtn" class="btn btn-sm btn-primary">Ekle</button>
+            </div>
+            <div id="contractorAliasList" class="alias-list"></div>
+          </div>
+
+          <div class="alias-block">
+            <label>Proje Birleştirme Kuralı Ekle</label>
+            <div class="alias-form">
+              <div class="mem-wrap">
+                <input type="text" id="projectFromInput" placeholder="Eski proje adı" autocomplete="off" />
+              </div>
+              <span class="alias-arrow">→</span>
+              <div class="mem-wrap">
+                <input type="text" id="projectToInput" placeholder="Hedef proje adı" autocomplete="off" />
+              </div>
+              <button type="button" id="addProjectAliasBtn" class="btn btn-sm btn-primary">Ekle</button>
+            </div>
+            <div id="projectAliasList" class="alias-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAPOR GÖVDESİ -->
+    <section id="reportContent" class="hidden">
+      <!-- Evrak Türleri Üst Seçicisi -->
+      <div id="categoryBar" class="category-bar"></div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div id="nonStandardBanner" class="nonstandard-banner hidden">
+        <div class="nonstandard-banner-text">
+          <strong>⚠️ Standart Dışı Kayıtlar Ayrıldı:</strong>
+          <span id="nonStandardBannerText"></span>
+        </div>
+        <button type="button" id="nonStandardBannerBtn" class="btn btn-sm btn-warn">Standart Dışı Sekmesini Gör →</button>
+      </div>
+
+      <div class="card report-card">
+        <div class="report-controls">
+          <div id="subTabs" class="tab-bar">
+            <button type="button" class="tab-btn active" data-tab="pairs">Proje Bazlı Detay</button>
+            <button type="button" class="tab-btn" data-tab="projects">Proje Özetleri</button>
+            <button type="button" class="tab-btn" data-tab="contractors">Yüklenici Bazlı</button>
+            <button type="button" class="tab-btn" data-tab="insights">Dikkat &amp; Eksikler</button>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Proje, yüklenici, konu veya dosya ara..." autocomplete="off" />
+            <div class="date-range-group" title="Evrak veya dosya tarihine göre dönem filtresi">
+              <input type="date" id="dateFromInput" aria-label="Başlangıç tarihi" />
+              <span class="date-sep">–</span>
+              <input type="date" id="dateToInput" aria-label="Bitiş tarihi" />
+            </div>
+            <select id="projectFilter" title="Projeye göre filtrele">
+              <option value="all">Tüm Projeler</option>
+            </select>
+            <select id="contractorFilter" title="Yükleniciye göre filtrele">
+              <option value="all">Tüm Yükleniciler</option>
+            </select>
+            <select id="statusFilter" title="Duruma göre filtrele">
+              <option value="all">Tüm Durumlar</option>
+              <option value="onayli">Onaylı</option>
+              <option value="draft">Taslak</option>
+              <option value="missing_seq">Serisi Eksik Olanlar</option>
+              <option value="pdf">PDF Dosyalar</option>
+              <option value="xlsx">XLSX Dosyalar</option>
+            </select>
+            <select id="sortSelect" title="Sıralama">
+              <option value="default">Varsayılan Sıra</option>
+              <option value="max-desc">Toplam / En Son (Yüksek → Düşük)</option>
+              <option value="distinct-desc">Kayıtlı Onaylı (Yüksek → Düşük)</option>
+              <option value="name-asc">Ada Göre (A → Z)</option>
+              <option value="date-desc">Son Tarih (Yeni → Eski)</option>
+            </select>
+            <button type="button" id="clearFiltersBtn" class="btn btn-sm">Temizle</button>
+          </div>
+        </div>
+
+        <div id="tabContent" class="tab-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../core/storage.js"></script>
+  <script src="../../core/utils.js"></script>
+  <script src="../../core/vendor/pdf-lib.min.js"></script>
+  <script src="../../core/vendor/fontkit.umd.min.js"></script>
+  <script src="../../core/vendor/dejavu-fonts.js"></script>
+  <script src="../../core/pdf-common.js"></script>
+  <script src="pdf-export.js"></script>
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
