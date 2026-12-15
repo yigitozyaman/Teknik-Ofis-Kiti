@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kod & Eklenti Deposu</title>
+  <link rel="stylesheet" href="../../core/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn btn-sm">← Ana Sayfa</a>
+      <h1>💾 Kod & Eklenti Deposu</h1>
+    </div>
+    <div id="quotaPill" class="quota-pill" title="Tarayıcı localStorage kullanım oranı">
+      Bellek: 0 KB / 4.5 MB
+    </div>
+  </header>
+
+  <main class="depo-container">
+    <div id="errorBanner" class="error-banner"></div>
+    <section class="card" style="margin-bottom:0;">
+      <div id="dropzone" class="dropzone">
+        <div class="drop-icon">📁</div>
+        <p class="drop-title">LISP, Makro, Eklenti veya Metin dosyalarını buraya sürükleyip bırakın</p>
+        <p class="drop-hint">veya <span class="link-text">bilgisayardan seçin</span> (.lsp, .bas, .cls, .xlam, .txt vb.)</p>
+      </div>
+      <input type="file" id="fileInput" accept=".lsp,.vlx,.fas,.bas,.cls,.frm,.xlam,.xla,.txt,.vbs,.ps1,.py,.js,.json" multiple hidden />
+      <div id="statusMsg" class="status-banner"></div>
+    </section>
+
+    <div class="depo-split">
+      <section class="card panel-card">
+        <div class="filter-row">
+          <input type="text" id="searchInput" placeholder="Dosya adı veya not ara..." autocomplete="off" />
+          <select id="typeFilter" autocomplete="off">
+            <option value="all">Tüm Türler</option>
+            <option value="lsp">AutoCAD LISP</option>
+            <option value="bas">Excel Makro</option>
+            <option value="xlam">Excel Eklenti</option>
+            <option value="txt">Metin (.txt)</option>
+            <option value="other">Diğer</option>
+          </select>
+        </div>
+
+        <div id="listEmpty" class="empty-state">Henüz kaydedilmiş kod veya eklenti yok.</div>
+        <div id="fileList" class="file-list hidden"></div>
+      </section>
+
+      <section class="card panel-card">
+        <div id="detailEmpty" class="empty-state">
+          Önizlemek, not eklemek veya indirmek için soldan bir dosya seçin.
+        </div>
+
+        <div id="detailWrap" class="detail-wrap hidden">
+          <div class="detail-head">
+            <div>
+              <div id="detailTitle" class="detail-title"></div>
+              <div id="detailMeta" class="detail-meta"></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="downloadBtn" class="btn btn-primary btn-sm">⬇️ İndir</button>
+              <button type="button" id="deleteBtn" class="btn btn-danger btn-sm">✕ Sil</button>
+            </div>
+          </div>
+
+          <div class="detail-fields">
+            <div>
+              <label for="noteInput">Açıklama / Kullanım Notu</label>
+              <textarea id="noteInput" placeholder="Bu dosyanın ne işe yaradığını kısaca yazın..."></textarea>
+            </div>
+          </div>
+
+          <div id="codeBoxWrap" class="code-box-wrap hidden">
+            <div class="code-box-bar">
+              <span>Kod Önizleme</span>
+              <button type="button" id="copyCodeBtn" class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;">📋 Kodu Kopyala</button>
+            </div>
+            <pre id="codePre" class="code-pre"></pre>
+          </div>
+
+          <div id="binaryBox" class="binary-box hidden">
+            <span style="font-size:2rem;">📦</span>
+            <strong>İkili Eklenti / Derlenmiş Dosya</strong>
+            <span>Bu dosya içeriği doğrudan metin olarak önizlenemez; orijinal haliyle indirip kullanabilirsiniz.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../core/storage.js"></script>
+  <script src="../../core/utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

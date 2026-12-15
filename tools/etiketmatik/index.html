@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Görsel Adlandırma ve Sıralama</title>
+  <link rel="stylesheet" href="../../core/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="btn btn-sm">← Ana Sayfa</a>
+      <h1>🏷️ Görsel Adlandırma ve Sıralama</h1>
+    </div>
+  </header>
+
+  <main class="etiket-container">
+    <div class="workspace-layout">
+      <section class="card top-panel">
+        <div class="top-upload">
+          <h2>1. Dosyaları Yükle</h2>
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <input type="file" id="fileInput" accept="image/*" multiple hidden />
+            <div class="drop-icon">📁</div>
+            <p class="drop-title">Görselleri buraya sürükleyip bırakın</p>
+            <p class="drop-hint">veya <span class="link-text">bilgisayardan seçin</span> (JPG, PNG, WEBP)</p>
+          </div>
+          <div id="fileSummary" class="file-summary hidden">
+            <span id="fileCountText">0 dosya seçildi</span>
+            <div class="summary-actions">
+              <button type="button" id="sortNatBtn" class="btn-text" title="Ada göre doğal sırala">Ada Göre Sırala</button>
+              <button type="button" id="clearFilesBtn" class="btn-text danger">Temizle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-settings">
+          <h2>2. Adlandırma ve Etiket Ayarları</h2>
+          <div class="settings-row-1">
+            <div class="form-group">
+              <label for="prefixInput">Dosya Adı (Ön Ek)</label>
+              <div class="mem-wrap">
+                <input type="text" id="prefixInput" value="İSG_Ceza" placeholder="Örn: İSG_Ceza" autocomplete="off" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="startNumInput">Başlangıç No</label>
+              <input type="text" id="startNumInput" inputmode="numeric" value="1" placeholder="Örn: 1, 050, 0012" />
+            </div>
+          </div>
+
+          <div class="settings-row-2">
+            <div class="form-group">
+              <label for="enableLabelToggle">Etiketleme</label>
+              <label class="label-switch-pill">
+                <input type="checkbox" id="enableLabelToggle" checked />
+                <span>Görsele Etiket Bas</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="positionSelect">Etiket Konumu</label>
+              <select id="positionSelect">
+                <option value="top-right" selected>Sağ Üst</option>
+                <option value="top-left">Sol Üst</option>
+                <option value="bottom-right">Sağ Alt</option>
+                <option value="bottom-left">Sol Alt</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="styleSelect">Etiket Stili</label>
+              <select id="styleSelect">
+                <option value="print-box" selected>Baskı Dostu (Beyaz Kutu + İnce Çerçeve)</option>
+                <option value="plain-dark">Sadece Koyu Yazı (Çerçevesiz)</option>
+                <option value="dark-badge">Koyu Kutu (Beyaz Yazı)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sizeSelect">Etiket Boyutu</label>
+              <select id="sizeSelect">
+                <option value="small">Küçük</option>
+                <option value="medium" selected>Orta (Önerilen)</option>
+                <option value="large">Büyük</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="processBtn" class="btn btn-primary btn-process" disabled>
+              Tümünü Etiketle ve ZIP İndir
+            </button>
+            <div id="progressWrap" class="progress-wrap hidden">
+              <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+              </div>
+              <span id="progressText" class="progress-text">0 / 0 işlendi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bottomGrid" class="bottom-grid">
+        <div class="card list-card">
+          <h2>Yüklenen Dosyalar ve Yeni Adları</h2>
+          <div id="fileListEmpty" class="list-empty">Henüz dosya yüklenmedi.</div>
+          <ul id="fileList" class="file-list"></ul>
+        </div>
+
+        <div id="splitResizer" class="split-resizer" role="separator" aria-orientation="vertical" tabindex="0" title="Genişliği ayarlamak için sağa/sola sürükleyin (çift tıklayarak sıfırlayın)"></div>
+
+        <div class="card preview-card">
+          <div class="preview-header">
+            <h2>Canlı Önizleme</h2>
+            <span id="previewFilename" class="badge hidden"></span>
+          </div>
+          <div id="previewEmpty" class="preview-empty">
+            <p>Önizleme görmek için yukarıdan görsel yükleyin.</p>
+          </div>
+          <div id="previewCanvasWrap" class="preview-canvas-wrap hidden">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../core/storage.js"></script>
+  <script src="../../core/utils.js"></script>
+  <script src="zip-builder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+{
+  "type": "ofiskit-kayit-tablosu",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-15T08:38:01.213Z",
+  "groupName": "kayit-20261215-113801",
+  "records": [
+    {
+      "id": "1e3aea46-0eb7-4e9c-a302-736398bc02c4",
+      "fileName": "Kısmet Otel_İnce İşler Keşif",
+      "ext": "XLSX",
+      "fileDate": "20.11.2026 15:48",
+      "addedAt": "15.12.2026 10:49"
+    },
+    {
+      "id": "6021b80d-773b-4d09-979c-a807b1d4b3f6",
+      "fileName": "Vespera Otel_İnce İşler Keşif",
+      "ext": "XLSX",
+      "fileDate": "14.12.2026 17:53",
+      "addedAt": "15.12.2026 10:48"
+    },
+    {
+      "id": "e6cec27d-7a02-4cb2-b991-1c7f7141effc",
+      "fileName": "Vespera Otel_Duvar keşif_onaylı",
+      "ext": "XLSX",
+      "fileDate": "23.11.2026 11:31",
+      "addedAt": "15.12.2026 10:48"
+    },
+    {
+      "id": "c2141bd5-a95d-4fc2-a7b6-0b3a6c29ca7d",
+      "fileName": "Kısmet Otel_Alçı Sıva Keşif_20261104",
+      "ext": "XLSX",
+      "fileDate": "06.11.2026 15:16",
+      "addedAt": "15.12.2026 10:48"
+    },
+    {
+      "id": "1fbc1167-963f-4d5a-856a-50729e9773ae",
+      "fileName": "Soho On Parsel_YO_İnce iş Metraj_20261016",
+      "ext": "XLSX",
+      "fileDate": "21.10.2026 09:58",
+      "addedAt": "15.12.2026 10:47"
+    },
+    {
+      "id": "54ebc335-147e-4af5-a2fd-5605e7116237",
+      "fileName": "Soho On Parsel_YO_Duvar Metraj_20261021",
+      "ext": "XLSX",
+      "fileDate": "23.10.2026 14:00",
+      "addedAt": "15.12.2026 10:47"
+    },
+    {
+      "id": "3c48c4e2-06d4-4216-892e-b4510650c40e",
+      "fileName": "Soho Arka Parsel_YO_Metraj_20261005",
+      "ext": "XLSX",
+      "fileDate": "21.10.2026 09:45",
+      "addedAt": "15.12.2026 10:47"
+    },
+    {
+      "id": "5b990523-855a-4832-a134-4cf24bfdfa05",
+      "fileName": "Kısmet Otel_ZNG Mekanik_İşçilik Ödeme Onay Formu",
+      "ext": "XLSX",
+      "fileDate": "12.10.2026 16:59",
+      "addedAt": "15.12.2026 10:36"
+    },
+    {
+      "id": "7c8810ac-7224-4393-808c-12946ca7e6ef",
+      "fileName": "Kareksan_Güneş Duvar Kağıdı_Ödeme Onayı_20261020",
+      "ext": "XLSX",
+      "fileDate": "21.10.2026 15:25",
+      "addedAt": "15.12.2026 10:36"
+    },
+    {
+      "id": "d36dfe97-01e4-4983-8442-628a77e7e31d",
+      "fileName": "Kareksan_Furkan Asma Tavan_Ödeme Onayı_20261019",
+      "ext": "XLSX",
+      "fileDate": "21.10.2026 14:54",
+      "addedAt": "15.12.2026 10:36"
+    },
+    {
+      "id": "3a5efd39-83a7-4d93-8c53-8738a81ccca7",
+      "fileName": "Kareksan_Doğan Mermer_Ödeme Onayı_20261105",
+      "ext": "XLSX",
+      "fileDate": "05.11.2026 09:25",
+      "addedAt": "15.12.2026 10:36"
+    },
+    {
+      "id": "5bdf3a17-9766-497e-80db-0802d03dc713",
+      "fileName": "Kareksan_Detay Krom_Korkuluk ve Süzgeç Ödeme Onayı_20261015",
+      "ext": "XLSX",
+      "fileDate": "20.10.2026 10:38",
+      "addedAt": "15.12.2026 10:35"
+    },
+    {
+      "id": "fa96daa8-b7cf-4c4f-befc-f54f41cfbde4",
+      "fileName": "Soho Arka Parsel_ZNG Mekanik_İşçilik Ödeme Onay Formu",
+      "ext": "XLSX",
+      "fileDate": "12.10.2026 17:01",
+      "addedAt": "15.12.2026 10:35"
+    },
+    {
+      "id": "e947053a-ec32-4b02-b34e-a7099f65b592",
+      "fileName": "Vadi Teras_ZNG Mekanik_İşçilik Ödeme Onay Formu",
+      "ext": "XLSX",
+      "fileDate": "12.10.2026 16:57",
+      "addedAt": "15.12.2026 10:35"
+    },
+    {
+      "id": "c286aeba-dbbf-44ab-bfee-8b5f8acdf19c",
+      "fileName": "Vadi Teras_ HMZ_Duvar İmalatı Ödeme Onayı_20261028",
+      "ext": "XLSX",
+      "fileDate": "02.11.2026 11:42",
+      "addedAt": "15.12.2026 10:35"
+    },
+    {
+      "id": "a8a6e148-236e-476e-b29b-01510a440a46",
+      "fileName": "Vadi Teras_Aydın Baş_Saha Betonu Ödeme Onay Formu",
+      "ext": "XLSX",
+      "fileDate": "09.10.2026 12:28",
+      "addedAt": "15.12.2026 10:35"
+    },
+    {
+      "id": "7da8de3e-722c-4bdb-b809-a5504e79e2fe",
+      "fileName": "Günübirlik_Gündoğdu_Hkd-04_20261207_Onaylı",
+      "ext": "PDF",
+      "fileDate": "11.12.2026 16:57",
+      "addedAt": "11.12.2026 16:57"
+    },
+    {
+      "id": "cd094c84-8f72-489e-9cec-204035a3aff6",
+      "fileName": "Vespera_Gündoğdu_Hkd-05_20261207_r1_Onaylı",
+      "ext": "PDF",
+      "fileDate": "11.12.2026 16:57",
+      "addedAt": "11.12.2026 16:57"
+    },
+    {
+      "id": "d4cbfc62-b396-4346-865a-67b06dfd1de6",
+      "fileName": "Vespera_Gündoğdu_HKD-05_20261207_Taslak r1",
+      "ext": "PDF",
+      "fileDate": "10.12.2026 09:12",
+      "addedAt": "11.12.2026 15:56"
+    },
+    {
+      "id": "f39e3c61-5920-42cd-8738-2deb008ec6cd",
+      "fileName": "Günübirlik_Gündoğdu_HKD-04_20261207_Taslak",
+      "ext": "PDF",
+      "fileDate": "07.12.2026 14:39",
+      "addedAt": "11.12.2026 15:56"
+    },
+    {
+      "id": "06d1cc7a-d077-40a0-a9eb-f3423b60c623",
+      "fileName": "Günübirlik_Nokta Yalıtım_Hkd-01_20261111",
+      "ext": "XLSX",
+      "fileDate": "02.12.2026 10:56",
+      "addedAt": "11.12.2026 15:55"
+    },
+    {
+      "id": "edf858f0-5724-4f1f-9d8a-2f4c89705f6b",
+      "fileName": "Vespera_Nokta Yalıtım_Hkd-01_20261111",
+      "ext": "XLSX",
+      "fileDate": "02.12.2026 10:59",
+      "addedAt": "11.12.2026 15:55"
+    },
+    {
+      "id": "f657a239-f81f-4a19-8939-430d48940bae",
+      "fileName": "Kısmet_Nokta Yalıtım_Hkd-02_20261111",
+      "ext": "XLSX",
+      "fileDate": "02.12.2026 10:48",
+      "addedAt": "11.12.2026 15:55"
+    },
+    {
+      "id": "f4a428a7-c79a-4a88-ab1f-66676b0bdac1",
+      "fileName": "Kareksan_ZNG Mekanik_Hkd-11_20260930 r2",
+      "ext": "XLSX",
+      "fileDate": "13.11.2026 13:43",
+      "addedAt": "11.12.2026 15:54"
+    },
+    {
+      "id": "3a5306c2-6cb4-41df-8b2b-d29f7e0ec66d",
+      "fileName": "Kareksan_Han Trafik_Hkd-01_20260930",
+      "ext": "XLSX",
+      "fileDate": "14.10.2026 17:35",
+      "addedAt": "11.12.2026 15:54"
+    },
+    {
+      "id": "08e6a711-84bb-4254-aa64-fa5de3aecfce",
+      "fileName": "Soho Ön Parsel_Gündoğdu_Hkd-04_Onaylı",
+      "ext": "PDF",
+      "fileDate": "04.12.2026 11:16",
+      "addedAt": "11.12.2026 15:53"
+    },
+    {
+      "id": "8ba60a0a-54b6-419d-a773-5424ef918da3",
+      "fileName": "Soho Arka Parsel_Bemek Mekanik_HKD-02_20261204_Onaylı",
+      "ext": "PDF",
+      "fileDate": "10.12.2026 09:33",
+      "addedAt": "11.12.2026 15:53"
+    },
+    {
+      "id": "39175a1a-1f72-4be8-a85d-3beb03827549",
+      "fileName": "Soho Arka Parsel_Bemek Mekanik_HKD-01_20261028",
+      "ext": "XLSX",
+      "fileDate": "30.10.2026 16:55",
+      "addedAt": "11.12.2026 15:53"
+    },
+    {
+      "id": "0c93eabd-24d9-48e8-a24d-82a30b80c98a",
+      "fileName": "Soho Arka Parsel_HMZ inşaat_HKD-03_20261125",
+      "ext": "XLSX",
+      "fileDate": "26.11.2026 10:17",
+      "addedAt": "11.12.2026 15:51"
+    },
+    {
+      "id": "6d9dd1e5-0d3b-4080-ac6d-b7febe38cf8f",
+      "fileName": "Soho Arka Parsel_Yerka_Hkd-03_20261202_Onaylı",
+      "ext": "PDF",
+      "fileDate": "04.12.2026 11:39",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "24f43d21-1b55-4809-b8f4-9de130dfd8a4",
+      "fileName": "Soho Arka Parsel_Yerka_Hkd-02_20261103",
+      "ext": "XLSX",
+      "fileDate": "09.11.2026 10:38",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "20320e80-3ca5-4ed8-aec7-0f871f2b86d8",
+      "fileName": "Soho Arka Parsel_Yerka_Hkd-01_20261007",
+      "ext": "XLSX",
+      "fileDate": "07.10.2026 09:04",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "6c24d2ea-2d4c-4c20-8cfb-ed62e5aa5f31",
+      "fileName": "Vadi Teras_Balaman_Hkd-04_20261209_Onaylı",
+      "ext": "PDF",
+      "fileDate": "10.12.2026 10:30",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "bab17e66-c005-47f3-9aad-3a1aeec8ba05",
+      "fileName": "Vadi Teras_Balaman_Hkd-03_20261105",
+      "ext": "XLSX",
+      "fileDate": "05.11.2026 10:58",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "12da0826-a5aa-44a2-9518-93db6f698c6e",
+      "fileName": "Vadi Teras_Balaman_Hkd-02_20260930",
+      "ext": "XLSX",
+      "fileDate": "09.10.2026 09:04",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "f351d095-b6c7-40a9-a3e6-3c1b2d7dccb2",
+      "fileName": "Vadi Teras_Balaman_Hkd-01_20260831",
+      "ext": "XLSX",
+      "fileDate": "01.10.2026 15:45",
+      "addedAt": "11.12.2026 15:50"
+    },
+    {
+      "id": "377f966c-97aa-4b1d-8f58-d9298db3cf66",
+      "fileName": "Vadi Teras_Polipier_HKD-01_20261204-Onaylı Tarama",
+      "ext": "PDF",
+      "fileDate": "08.12.2026 12:26",
+      "addedAt": "11.12.2026 15:49"
+    },
+    {
+      "id": "0e062ffd-d85f-4f44-9898-739c5c662864",
+      "fileName": "Vadi Teras_Novus Yapı_Hkd-02_20261201_r1_Onaylı",
+      "ext": "PDF",
+      "fileDate": "10.12.2026 16:36",
+      "addedAt": "11.12.2026 15:48"
+    },
+    {
+      "id": "0ceb1517-47ee-4dcb-a633-a48365ac35a1",
+      "fileName": "Vadi Teras_Novus_Hkd-01_20261001_r1",
+      "ext": "XLSX",
+      "fileDate": "04.11.2026 15:47",
+      "addedAt": "11.12.2026 15:48"
+    },
+    {
+      "id": "cb0b1672-8122-4d15-87d4-211068c06455",
+      "fileName": "Vadi Teras_Kızılarslan_Hkd-05_20261204_Onaylı",
+      "ext": "PDF",
+      "fileDate": "10.12.2026 11:53",
+      "addedAt": "11.12.2026 15:47"
+    },
+    {
+      "id": "9702803b-bcd5-4656-baf3-b80ad4444727",
+      "fileName": "Vadi Teras_Kızılarslan_Hkd-04_20261103",
+      "ext": "XLSX",
+      "fileDate": "04.11.2026 16:13",
+      "addedAt": "11.12.2026 15:47"
+    },
+    {
+      "id": "debc8c27-057d-4fae-ad8d-c59a7f885385",
+      "fileName": "Vadi Teras_Kızılarslan_Hkd-03_20261006",
+      "ext": "XLSX",
+      "fileDate": "07.10.2026 09:23",
+      "addedAt": "11.12.2026 15:47"
+    },
+    {
+      "id": "3a0a2720-3bdb-428c-9f88-95e833964d2c",
+      "fileName": "Vadi Teras_Kızılarslan_Hkd-02_20260907",
+      "ext": "XLSX",
+      "fileDate": "06.10.2026 16:39",
+      "addedAt": "11.12.2026 15:47"
+    },
+    {
+      "id": "c295d5c6-9cdc-46e9-9771-50b65378bb10",
+      "fileName": "Vadi Teras_Kızılarslan_Hkd-01_20260812",
+      "ext": "XLSX",
+      "fileDate": "06.10.2026 16:24",
+      "addedAt": "11.12.2026 15:47"
+    }
+  ]
+}
